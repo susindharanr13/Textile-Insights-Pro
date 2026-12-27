@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+exp 9 164.pdf
+exp10_164-.pdf

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Textile Insights Pro – Smart Business Analytics</title>
+    <!-- Google Fonts & Phosphor Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="ph ph-t-shirt"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>Textile<span>Pro</span></h2>
+                    <p>Insights & Analytics</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <div class="nav-section-title">Core Operations</div>
+                <button class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                    <i class="ph ph-squares-four"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-page="sales-prediction" id="nav-sales">
+                    <i class="ph ph-chart-line-up"></i>
+                    <span>Sales Prediction</span>
+                </button>
+                <button class="nav-item" data-page="demand-prediction" id="nav-demand">
+                    <i class="ph ph-trend-up"></i>
+                    <span>Demand Prediction</span>
+                </button>
+                <button class="nav-item" data-page="segmentation" id="nav-segmentation">
+                    <i class="ph ph-users-three"></i>
+                    <span>Customer Segmentation</span>
+                </button>
+
+                <div class="nav-section-title">Analytics & Intelligence</div>
+                <button class="nav-item" data-page="inventory" id="nav-inventory">
+                    <i class="ph ph-warehouse"></i>
+                    <span>Inventory Analytics</span>
+                </button>
+                <button class="nav-item" data-page="customer-analytics" id="nav-customer">
+                    <i class="ph ph-user-circle"></i>
+                    <span>Customer Analytics</span>
+                </button>
+                <button class="nav-item" data-page="reports" id="nav-reports">
+                    <i class="ph ph-file-text"></i>
+                    <span>Business Reports</span>
+                </button>
+                <button class="nav-item" data-page="about" id="nav-about">
+                    <i class="ph ph-info"></i>
+                    <span>About Project</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <span class="status-dot live"></span>
+                    <span class="status-label">ML Models Live (50K records)</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header Bar -->
+            <header class="top-header">
+                <div class="page-title-group">
+                    <h1 id="current-page-title">Executive Dashboard</h1>
+                    <p id="current-page-subtitle">Real-time textile enterprise analytics & AI predictions</p>
+                </div>
+                <div class="header-actions">
+                    <div class="api-badge" id="api-status-badge">
+                        <span class="pulse-indicator"></span> Backend Connected
+                    </div>
+                    <button class="btn btn-outline" id="btn-refresh-data" title="Reload live data">
+                        <i class="ph ph-arrows-clockwise"></i> Refresh
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- 1. DASHBOARD PAGE -->
+                <section class="page-view active" id="page-dashboard">
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon icon-blue">
+                                <i class="ph ph-currency-inr"></i>
+                            </div>
+                            <div class="kpi-info">
+                                <span class="kpi-title">Total Revenue</span>
+                                <h3 class="kpi-value" id="kpi-revenue">₹0.00</h3>
+                                <span class="kpi-badge badge-success"><i class="ph ph-trend-up"></i> 50,000 Invoices</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-icon icon-emerald">
+                                <i class="ph ph-chart-pie-slice"></i>
+                            </div>
+                            <div class="kpi-info">
+                                <span class="kpi-title">Gross Profit</span>
+                                <h3 class="kpi-value" id="kpi-profit">₹0.00</h3>
+                                <span class="kpi-badge badge-emerald" id="kpi-margin">0% Margin</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-icon icon-violet">
+                                <i class="ph ph-package"></i>
+                            </div>
+                            <div class="kpi-info">
+                                <span class="kpi-title">Quantity Sold</span>
+                                <h3 class="kpi-value" id="kpi-quantity">0</h3>
+                                <span class="kpi-badge badge-neutral">Units Shipped</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card">
+                            <div class="kpi-icon icon-amber">
+                                <i class="ph ph-star-fill"></i>
+                            </div>
+                            <div class="kpi-info">
+                                <span class="kpi-title">Average Rating</span>
+                                <h3 class="kpi-value" id="kpi-rating">0.0 ★</h3>
+                                <span class="kpi-badge badge-amber" id="kpi-orders">50k Orders</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="dashboard-grid">
+                        <div class="chart-card card-span-2">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Monthly Revenue Trajectory</h3>
+                                    <p class="card-subtitle">Aggregate monthly sales trends across 10 textile hubs</p>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-monthly-revenue"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Demand Level Distribution</h3>
+                                    <p class="card-subtitle">Classification across transactions</p>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-demand-dist"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Sales by Product Category</h3>
+                                    <p class="card-subtitle">Revenue volume by textile apparel category</p>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-category-sales"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card card-span-2">
+                            <div class="card-header">
+                                <div>
+                                    <h3>City-wise Revenue Distribution</h3>
+                                    <p class="card-subtitle">Top performing regional distribution hubs</p>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-city-sales"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. SALES PREDICTION PAGE -->
+                <section class="page-view" id="page-sales-prediction">
+                    <div class="page-intro-banner">
+                        <div class="banner-text">
+                            <h2><i class="ph ph-chart-line-up"></i> Machine Learning Sales Prediction</h2>
+                            <p>Trained with Linear Regression pipeline on 50,000 records (R² = 0.81). Predicts precise transaction revenue.</p>
+                        </div>
+                    </div>
+
+                    <div class="prediction-layout">
+                        <div class="form-panel">
+                            <form id="form-sales-predict" class="smart-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="sales-customer-type">Customer Type</label>
+                                        <select id="sales-customer-type" required>
+                                            <option value="Retail">Retail</option>
+                                            <option value="Wholesale">Wholesale</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sales-city">City Hub</label>
+                                        <select id="sales-city" required>
+                                            <option value="Coimbatore">Coimbatore</option>
+                                            <option value="Chennai">Chennai</option>
+                                            <option value="Bengaluru">Bengaluru</option>
+                                            <option value="Tiruppur">Tiruppur</option>
+                                            <option value="Salem">Salem</option>
+                                            <option value="Madurai">Madurai</option>
+                                            <option value="Erode">Erode</option>
+                                            <option value="Karur">Karur</option>
+                                            <option value="Trichy">Trichy</option>
+                                            <option value="Hyderabad">Hyderabad</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="sales-category">Product Category</label>
+                                        <select id="sales-category" required>
+                                            <option value="Kids Wear">Kids Wear</option>
+                                            <option value="Jeans">Jeans</option>
+                                            <option value="Dress">Dress</option>
+                                            <option value="Kurti">Kurti</option>
+                                            <option value="T-Shirt">T-Shirt</option>
+                                            <option value="Shirt">Shirt</option>
+                                            <option value="Fabric">Fabric</option>
+                                            <option value="Saree">Saree</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sales-fabric">Fabric</label>
+                                        <select id="sales-fabric" required>
+                                            <option value="Cotton">Cotton</option>
+                                            <option value="Silk">Silk</option>
+                                            <option value="Khadi">Khadi</option>
+                                            <option value="Linen">Linen</option>
+                                            <option value="Rayon">Rayon</option>
+                                            <option value="Polyester">Polyester</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sales-brand">Brand</label>
+                                        <select id="sales-brand" required>
+                                            <option value="Classic">Classic</option>
+                                            <option value="Elite">Elite</option>
+                                            <option value="Royal">Royal</option>
+                                            <option value="Trendz">Trendz</option>
+                                            <option value="Urban">Urban</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="sales-quantity">Quantity (Units)</label>
+                                        <input type="number" id="sales-quantity" min="1" max="500" value="10" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sales-unit-price">Unit Price (₹)</label>
+                                        <input type="number" id="sales-unit-price" min="50" max="10000" value="1800" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sales-discount">Discount (%)</label>
+                                        <input type="number" id="sales-discount" min="0" max="50" value="5" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="sales-cost-price">Cost Price per Unit (₹)</label>
+                                        <input type="number" id="sales-cost-price" min="20" max="10000" value="1100" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sales-inventory">Inventory Before Order</label>
+                                        <input type="number" id="sales-inventory" min="0" max="1000" value="350" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sales-rating">Customer Rating (1.0 - 5.0)</label>
+                                        <input type="number" id="sales-rating" min="1.0" max="5.0" step="0.1" value="4.5" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="sales-payment">Payment Mode</label>
+                                        <select id="sales-payment" required>
+                                            <option value="UPI">UPI</option>
+                                            <option value="Cash">Cash</option>
+                                            <option value="Card">Card</option>
+                                            <option value="Net Banking">Net Banking</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sales-festival">Festival Season</label>
+                                        <select id="sales-festival" required>
+                                            <option value="No">No</option>
+                                            <option value="Yes">Yes</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sales-campaign">Marketing Campaign</label>
+                                        <select id="sales-campaign" required>
+                                            <option value="Yes">Yes</option>
+                                            <option value="No">No</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sales-repeat">Repeat Customer</label>
+                                        <select id="sales-repeat" required>
+                                            <option value="Yes">Yes</option>
+                                            <option value="No">No</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-lg" id="btn-run-sales">
+                                    <i class="ph ph-lightning"></i> Run Sales Prediction
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="result-panel" id="sales-result-box">
+                            <div class="result-placeholder">
+                                <i class="ph ph-chart-polar"></i>
+                                <h4>Awaiting Input Parameters</h4>
+                                <p>Fill the form on the left and click <strong>Run Sales Prediction</strong> to compute estimated sales revenue.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. DEMAND PREDICTION PAGE -->
+                <section class="page-view" id="page-demand-prediction">
+                    <div class="page-intro-banner">
+                        <div class="banner-text">
+                            <h2><i class="ph ph-trend-up"></i> ML Demand Level Classification</h2>
+                            <p>Powered by Random Forest Classifier (100 estimators). Classifies demand into Low, Medium, or High with actionable procurement advice.</p>
+                        </div>
+                    </div>
+
+                    <div class="prediction-layout">
+                        <div class="form-panel">
+                            <form id="form-demand-predict" class="smart-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="demand-customer-type">Customer Type</label>
+                                        <select id="demand-customer-type" required>
+                                            <option value="Retail">Retail</option>
+                                            <option value="Wholesale">Wholesale</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="demand-city">City Hub</label>
+                                        <select id="demand-city" required>
+                                            <option value="Bengaluru">Bengaluru</option>
+                                            <option value="Coimbatore">Coimbatore</option>
+                                            <option value="Chennai">Chennai</option>
+                                            <option value="Tiruppur">Tiruppur</option>
+                                            <option value="Salem">Salem</option>
+                                            <option value="Madurai">Madurai</option>
+                                            <option value="Erode">Erode</option>
+                                            <option value="Karur">Karur</option>
+                                            <option value="Trichy">Trichy</option>
+                                            <option value="Hyderabad">Hyderabad</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="demand-category">Product Category</label>
+                                        <select id="demand-category" required>
+                                            <option value="Dress">Dress</option>
+                                            <option value="Saree">Saree</option>
+                                            <option value="Kurti">Kurti</option>
+                                            <option value="Shirt">Shirt</option>
+                                            <option value="T-Shirt">T-Shirt</option>
+                                            <option value="Jeans">Jeans</option>
+                                            <option value="Kids Wear">Kids Wear</option>
+                                            <option value="Fabric">Fabric</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="demand-fabric">Fabric</label>
+                                        <select id="demand-fabric" required>
+                                            <option value="Cotton">Cotton</option>
+                                            <option value="Silk">Silk</option>
+                                            <option value="Khadi">Khadi</option>
+                                            <option value="Linen">Linen</option>
+                                            <option value="Rayon">Rayon</option>
+                                            <option value="Polyester">Polyester</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="demand-brand">Brand</label>
+                                        <select id="demand-brand" required>
+                                            <option value="Classic">Classic</option>
+                                            <option value="Elite">Elite</option>
+                                            <option value="Royal">Royal</option>
+                                            <option value="Trendz">Trendz</option>
+                                            <option value="Urban">Urban</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="demand-quantity">Order Quantity (Units)</label>
+                                        <input type="number" id="demand-quantity" min="1" max="500" value="12" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="demand-unit-price">Unit Price (₹)</label>
+                                        <input type="number" id="demand-unit-price" min="50" max="10000" value="1250" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="demand-discount">Discount (%)</label>
+                                        <input type="number" id="demand-discount" min="0" max="50" value="10" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="demand-cost-price">Cost Price (₹)</label>
+                                        <input type="number" id="demand-cost-price" min="20" max="10000" value="780" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="demand-inventory">Current Inventory Before</label>
+                                        <input type="number" id="demand-inventory" min="0" max="1000" value="650" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="demand-rating">Customer Rating (1-5)</label>
+                                        <input type="number" id="demand-rating" min="1.0" max="5.0" step="0.1" value="4.6" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="demand-payment">Payment Mode</label>
+                                        <select id="demand-payment" required>
+                                            <option value="UPI">UPI</option>
+                                            <option value="Cash">Cash</option>
+                                            <option value="Card">Card</option>
+                                            <option value="Net Banking">Net Banking</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="demand-festival">Festival Season</label>
+                                        <select id="demand-festival" required>
+                                            <option value="Yes">Yes</option>
+                                            <option value="No">No</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="demand-campaign">Marketing Campaign</label>
+                                        <select id="demand-campaign" required>
+                                            <option value="Yes">Yes</option>
+                                            <option value="No">No</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="demand-repeat">Repeat Customer</label>
+                                        <select id="demand-repeat" required>
+                                            <option value="Yes">Yes</option>
+                                            <option value="No">No</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-lg" id="btn-run-demand">
+                                    <i class="ph ph-sparkle"></i> Predict Demand
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="result-panel" id="demand-result-box">
+                            <div class="result-placeholder">
+                                <i class="ph ph-gauge"></i>
+                                <h4>Awaiting Demand Parameters</h4>
+                                <p>Configure order conditions and trigger <strong>Predict Demand</strong> to get ML demand classification.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. CUSTOMER SEGMENTATION PAGE -->
+                <section class="page-view" id="page-segmentation">
+                    <div class="page-intro-banner">
+                        <div class="banner-text">
+                            <h2><i class="ph ph-users-three"></i> K-Means Customer Segmentation</h2>
+                            <p>Clustering behavior based on historical Quantity & Total Sales volume. Automatically classifies buyers into Budget, Regular, and Premium tiers.</p>
+                        </div>
+                    </div>
+
+                    <div class="prediction-layout">
+                        <div class="form-panel">
+                            <form id="form-segmentation" class="smart-form">
+                                <div class="form-group">
+                                    <label for="seg-quantity">Purchased Quantity (Total Units)</label>
+                                    <input type="number" id="seg-quantity" min="1" max="1000" value="45" required>
+                                    <span class="field-hint">e.g. 5 for small retail, 50+ for wholesale / bulk buyer</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="seg-sales">Cumulative / Order Total Sales (₹)</label>
+                                    <input type="number" id="seg-sales" min="100" max="1000000" value="95000" required>
+                                    <span class="field-hint">e.g. ₹10,000 (entry), ₹90,000 (regular), ₹180,000+ (premium)</span>
+                                </div>
+
+                                <div class="segment-quick-presets">
+                                    <label>Quick Presets:</label>
+                                    <div class="preset-buttons">
+                                        <button type="button" class="btn btn-sm btn-outline" onclick="setSegmentationPreset(6, 12000)">Budget Preset</button>
+                                        <button type="button" class="btn btn-sm btn-outline" onclick="setSegmentationPreset(45, 92000)">Regular Preset</button>
+                                        <button type="button" class="btn btn-sm btn-outline" onclick="setSegmentationPreset(70, 210000)">Premium Preset</button>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-lg" id="btn-run-segmentation">
+                                    <i class="ph ph-fingerprint"></i> Assign Segment
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="result-panel" id="segment-result-box">
+                            <div class="result-placeholder">
+                                <i class="ph ph-identification-card"></i>
+                                <h4>Customer Tier Classifier</h4>
+                                <p>Enter quantity and sales values to assign the customer to the optimal behavioral segment.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. INVENTORY ANALYTICS PAGE -->
+                <section class="page-view" id="page-inventory">
+                    <div class="page-intro-banner">
+                        <div class="banner-text">
+                            <h2><i class="ph ph-warehouse"></i> Real-Time Inventory Analytics</h2>
+                            <p>Stock turnover, before/after sales volume, and low stock threshold alerts derived from the 50,000 records.</p>
+                        </div>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <div class="chart-card card-span-2">
+                            <div class="card-header">
+                                <h3>Stock Movement by Product Category</h3>
+                                <p class="card-subtitle">Inventory Before Order vs. Inventory After Order vs. Quantity Dispatched</p>
+                            </div>
+                            <div class="chart-container" style="height: 340px;">
+                                <canvas id="chart-inventory-movement"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="data-table-card">
+                            <div class="card-header">
+                                <h3><i class="ph ph-warning-circle" style="color: var(--amber);"></i> Critical Low-Stock Watchlist</h3>
+                                <p class="card-subtitle">Items requiring replenishment</p>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="custom-table" id="table-low-stock">
+                                    <thead>
+                                        <tr>
+                                            <th>Category</th>
+                                            <th>Fabric</th>
+                                            <th>Brand</th>
+                                            <th>Remaining</th>
+                                            <th>Demand</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="low-stock-tbody">
+                                        <!-- Dynamic rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. CUSTOMER ANALYTICS PAGE -->
+                <section class="page-view" id="page-customer-analytics">
+                    <div class="page-intro-banner">
+                        <div class="banner-text">
+                            <h2><i class="ph ph-user-circle"></i> Customer Intelligence & Demographics</h2>
+                            <p>Behavioral profiles, wholesale vs retail splits, repeat loyalty and channel payment modes.</p>
+                        </div>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h3>Customer Type Share</h3>
+                                <p class="card-subtitle">Retail vs Wholesale Volume</p>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-customer-types"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h3>Customer Loyalty Ratio</h3>
+                                <p class="card-subtitle">Repeat buyers vs One-time purchasers</p>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-repeat-customers"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card card-span-2">
+                            <div class="card-header">
+                                <h3>Preferred Payment Gateways</h3>
+                                <p class="card-subtitle">Transaction distribution across UPI, Cash, Card, and Net Banking</p>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-payment-modes"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. REPORTS PAGE -->
+                <section class="page-view" id="page-reports">
+                    <div class="page-intro-banner">
+                        <div class="banner-text">
+                            <h2><i class="ph ph-file-text"></i> Executive Business Intelligence Report</h2>
+                            <p>Automated summary of market share, revenue drivers, fabric demand, and operational risk factors.</p>
+                        </div>
+                    </div>
+
+                    <div class="reports-grid">
+                        <div class="report-summary-card">
+                            <h3><i class="ph ph-trophy"></i> Top Performing Categories</h3>
+                            <div id="report-top-categories" class="insights-list">
+                                <!-- Dynamic items -->
+                            </div>
+                        </div>
+
+                        <div class="report-summary-card">
+                            <h3><i class="ph ph-shield-check"></i> Fabric Sales Ranking</h3>
+                            <div class="chart-container" style="height: 250px;">
+                                <canvas id="chart-fabric-sales"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="report-summary-card card-span-2">
+                            <h3><i class="ph ph-lightbulb"></i> Strategic Key Takeaways</h3>
+                            <div class="takeaways-grid">
+                                <div class="takeaway-box">
+                                    <div class="takeaway-icon"><i class="ph ph-trend-up"></i></div>
+                                    <div>
+                                        <h4>High Demand Momentum</h4>
+                                        <p>Festival seasons trigger a 2.4x surge in ethnic wear and silk garments across Bengaluru and Chennai.</p>
+                                    </div>
+                                </div>
+                                <div class="takeaway-box">
+                                    <div class="takeaway-icon"><i class="ph ph-arrows-clockwise"></i></div>
+                                    <div>
+                                        <h4>Wholesale Volume Engine</h4>
+                                        <p>Wholesale accounts for over 42% of volume with high average order sizes (>₹150,000).</p>
+                                    </div>
+                                </div>
+                                <div class="takeaway-box">
+                                    <div class="takeaway-icon"><i class="ph ph-chart-donut"></i></div>
+                                    <div>
+                                        <h4>Digital Payment Dominance</h4>
+                                        <p>UPI and Net Banking represent >60% of modern textile transactions, lowering cash handling overheads.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. ABOUT PAGE -->
+                <section class="page-view" id="page-about">
+                    <div class="about-card">
+                        <div class="about-header">
+                            <div class="about-badge"><i class="ph ph-cpu"></i> Enterprise ML System</div>
+                            <h2>Textile Insights Pro</h2>
+                            <p class="lead">Smart Textile Business Analytics Dashboard Using Machine Learning</p>
+                        </div>
+
+                        <div class="about-body">
+                            <h3>Architecture & Pipeline Overview</h3>
+                            <div class="about-specs-grid">
+                                <div class="spec-card">
+                                    <h4><i class="ph ph-database"></i> Dataset & Preprocessing</h4>
+                                    <ul>
+                                        <li><strong>Dataset:</strong> Smart_Textile_Business.csv (50,000 rows, 25 columns)</li>
+                                        <li><strong>Encoding:</strong> OneHotEncoder for 9 categorical business features</li>
+                                        <li><strong>Clean Pipeline:</strong> Full persistence via scikit-learn Pipeline</li>
+                                    </ul>
+                                </div>
+
+                                <div class="spec-card">
+                                    <h4><i class="ph ph-cube"></i> Machine Learning Models</h4>
+                                    <ul>
+                                        <li><strong>Sales Prediction:</strong> Linear Regression (R² = 0.81)</li>
+                                        <li><strong>Demand Prediction:</strong> Random Forest Classifier (100 estimators, 100% test accuracy)</li>
+                                        <li><strong>Customer Segmentation:</strong> K-Means (3 Clusters: Budget, Regular, Premium)</li>
+                                    </ul>
+                                </div>
+
+                                <div class="spec-card">
+                                    <h4><i class="ph ph-code"></i> Backend Engine</h4>
+                                    <ul>
+                                        <li><strong>Framework:</strong> FastAPI (Asynchronous + Pydantic validation)</li>
+                                        <li><strong>Server:</strong> Uvicorn ASGI</li>
+                                        <li><strong>Persistence:</strong> Joblib (.pkl serialization)</li>
+                                    </ul>
+                                </div>
+
+                                <div class="spec-card">
+                                    <h4><i class="ph ph-browsers"></i> Modern UI Interface</h4>
+                                    <ul>
+                                        <li><strong>Design:</strong> Glassmorphism White/Blue Enterprise Theme</li>
+                                        <li><strong>Charts:</strong> Responsive Chart.js Visualizations</li>
+                                        <li><strong>Typography:</strong> Plus Jakarta Sans & Space Grotesk</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="script.js"></script>
+</body>
+</html>

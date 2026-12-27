@@ -1,0 +1,74 @@
+Shape: (50000, 25)
+Columns:
+  Invoice_ID (str) - Unique: 50000
+  Invoice_Date (str) - Unique: 365
+  Customer_ID (str) - Unique: 11815
+  Customer_Name (str) - Unique: 11819
+  Customer_Type (str) - Unique: 2
+  City (str) - Unique: 10
+  Product_Category (str) - Unique: 8
+  Product_Name (str) - Unique: 250
+  Fabric (str) - Unique: 6
+  Brand (str) - Unique: 5
+  Quantity (int64) - Unique: 80
+  Unit_Price (int64) - Unique: 4201
+  Discount_Percent (int64) - Unique: 6
+  Cost_Price (float64) - Unique: 46131
+  Total_Sales (float64) - Unique: 37308
+  Profit (float64) - Unique: 47467
+  Payment_Mode (str) - Unique: 4
+  Salesperson (str) - Unique: 6
+  Festival_Season (str) - Unique: 2
+  Marketing_Campaign (str) - Unique: 2
+  Inventory_Before (int64) - Unique: 780
+  Inventory_After (int64) - Unique: 780
+  Customer_Rating (float64) - Unique: 21
+  Repeat_Customer (str) - Unique: 2
+  Demand_Level (str) - Unique: 3
+
+Unique Demand_Level: <StringArray>
+['Low', 'High', 'Medium']
+Length: 3, dtype: str
+Unique Customer_Type: <StringArray>
+['Retail', 'Wholesale']
+Length: 2, dtype: str
+Unique Fabric: <StringArray>
+['Cotton', 'Khadi', 'Rayon', 'Linen', 'Polyester', 'Silk']
+Length: 6, dtype: str
+Unique Brand: <StringArray>
+['Classic', 'Trendz', 'Elite', 'Royal', 'Urban']
+Length: 5, dtype: str
+Unique City: <StringArray>
+['Coimbatore',      'Salem',  'Bengaluru',      'Karur',     'Trichy',
+    'Chennai',   'Tiruppur',    'Madurai',  'Hyderabad',      'Erode']
+Length: 10, dtype: str
+Unique Product_Category: <StringArray>
+['Kids Wear', 'Jeans', 'Dress', 'Kurti', 'T-Shirt', 'Shirt', 'Fabric',
+ 'Saree']
+Length: 8, dtype: str
+Unique Festival_Season: <StringArray>
+['No', 'Yes']
+Length: 2, dtype: str
+Unique Marketing_Campaign: <StringArray>
+['Yes', 'No']
+Length: 2, dtype: str
+Unique Repeat_Customer: <StringArray>
+['No', 'Yes']
+Length: 2, dtype: str
+Unique Payment_Mode: <StringArray>
+['UPI', 'Cash', 'Net Banking', 'Card']
+Length: 4, dtype: str
+
+Sales model: <class 'sklearn.linear_model._base.LinearRegression'>
+Sales features: ['Customer_Type', 'City', 'Product_Category', 'Fabric', 'Brand', 'Quantity', 'Unit_Price', 'Discount_Percent', 'Cost_Price', 'Payment_Mode', 'Festival_Season', 'Marketing_Campaign', 'Inventory_Before', 'Customer_Rating', 'Repeat_Customer']
+
+Demand model: <class 'sklearn.ensemble._forest.RandomForestClassifier'>
+Demand features: ['Customer_Type', 'City', 'Product_Category', 'Fabric', 'Brand', 'Quantity', 'Unit_Price', 'Discount_Percent', 'Cost_Price', 'Payment_Mode', 'Festival_Season', 'Marketing_Campaign', 'Inventory_Before', 'Customer_Rating', 'Repeat_Customer']
+Demand classes: [np.int64(0), np.int64(1), np.int64(2)]
+
+Kmeans model: <class 'sklearn.cluster._kmeans.KMeans'>
+Kmeans centers:
+[[4.63990453e+01 9.27981592e+04]
+ [7.67454986e+00 1.30858132e+04]
+ [6.42653959e+01 1.95593694e+05]]
+Kmeans features: ['Quantity', 'Total_Sales']
